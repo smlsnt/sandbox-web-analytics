@@ -2,6 +2,15 @@
 
 Site e-commerce de démonstration, 100% statique (HTML, CSS, JavaScript vanilla), conçu pour tester une implémentation GTM / GA4 e-commerce. Aucun backend, aucun build, aucune dépendance externe en dehors du conteneur GTM `GTM-WWRR5PV4`, qui est chargé sur toutes les pages. Toutes les marques sont fictives.
 
+## Configuration du projet
+
+| Élément | Valeur |
+|---|---|
+| Dépôt GitHub | [smlsnt/sandbox-web-analytics](https://github.com/smlsnt/sandbox-web-analytics) |
+| Site en ligne (déjà déployé sur GitHub Pages) | [https://smlsnt.github.io/sandbox-web-analytics/index.html](https://smlsnt.github.io/sandbox-web-analytics/index.html) |
+| Conteneur GTM | Beauté Sandbox [Épure Labs], ID `GTM-WWRR5PV4` |
+| Flux de données GA4 | Beauté Sandbox [Épure Labs], ID de mesure `G-R34942WYMQ` |
+
 ## 1. Principes de design : « Skincare clinique »
 
 | Principe | Règle appliquée |
@@ -17,7 +26,7 @@ Tous ces choix sont déclarés en variables CSS dans `css/styles.css` (section 1
 ## 2. Arborescence
 
 ```
-beaute-sandbox/
+sandbox-web-analytics/   (racine du dépôt)
 ├── index.html            Accueil : hero, 4 catégories, 4 best-sellers
 ├── catalogue.html        Liste : ?cat= (filtre), ?q= (recherche), ?sort= (tri)
 ├── produit.html          Fiche produit dynamique : ?id=
@@ -52,7 +61,8 @@ Option A, la plus simple : double-cliquer sur `index.html`. Le site et le dataLa
 Option B, nécessaire pour le mode Preview de GTM :
 
 ```bash
-cd beaute-sandbox
+git clone https://github.com/smlsnt/sandbox-web-analytics.git
+cd sandbox-web-analytics
 python3 -m http.server 8000
 # puis ouvrir http://localhost:8000/?debug=1
 ```
@@ -63,21 +73,21 @@ python3 -m http.server 8000
 
 ### GitHub Pages
 
-1. Créer un dépôt, par exemple `beaute-sandbox`, et y pousser le contenu du dossier (avec `index.html` à la racine).
+1. Pousser le contenu du dossier à la racine du dépôt [smlsnt/sandbox-web-analytics](https://github.com/smlsnt/sandbox-web-analytics). `index.html` doit se trouver à la racine, pas dans un sous-dossier.
    ```bash
    git init && git add . && git commit -m "Sandbox GA4"
    git branch -M main
-   git remote add origin https://github.com/<user>/beaute-sandbox.git
+   git remote add origin https://github.com/smlsnt/sandbox-web-analytics.git
    git push -u origin main
    ```
 2. Sur GitHub : **Settings > Pages > Build and deployment > Source : Deploy from a branch**, puis choisir la branche `main` et le dossier `/ (root)`.
-3. Le site est publié sur `https://<user>.github.io/beaute-sandbox/`. Comme tous les liens sont relatifs, il fonctionne aussi dans un sous-dossier.
+3. Le site est publié sur `https://smlsnt.github.io/sandbox-web-analytics/`. Comme tous les liens sont relatifs, il fonctionne aussi dans un sous-dossier.
 
 ### Netlify
 
 Glisser-déposer le dossier sur https://app.netlify.com/drop. Il n'y a ni commande de build ni dossier de publication à configurer.
 
-### GTM : conteneur `GTM-WWRR5PV4` actif
+### GTM : conteneur Beauté Sandbox [Épure Labs] (`GTM-WWRR5PV4`) actif
 
 Le snippet GTM est **actif** sur les 6 pages. Rien n'est à décommenter.
 
@@ -90,13 +100,14 @@ Ordre de chargement : `dataLayer` initialisé, puis GTM (asynchrone), puis CSS, 
 
 **Tester avec le mode Preview (Tag Assistant)**
 
-1. Dans GTM, ouvrir le conteneur `GTM-WWRR5PV4` puis cliquer sur **Prévisualiser**.
-2. Saisir l'URL du site déployé (GitHub Pages ou Netlify) ou `http://localhost:8000`. **Le mode Preview ne fonctionne pas en `file://`** : pour tester GTM, utilisez l'option B de la section 3 ou une URL déployée.
+1. Dans GTM, ouvrir le conteneur **Beauté Sandbox [Épure Labs]** (`GTM-WWRR5PV4`) puis cliquer sur **Prévisualiser**.
+2. Saisir `https://smlsnt.github.io/sandbox-web-analytics/` ou `http://localhost:8000`. **Le mode Preview ne fonctionne pas en `file://`** : pour tester GTM, utilisez l'option B de la section 3 ou une URL déployée.
 3. Dérouler la checklist de la section 7. Chaque événement doit apparaître une seule fois dans la colonne de gauche de Tag Assistant, avec l'objet `ecommerce` correspondant dans l'onglet *Data Layer*.
 
 **Configuration GTM suggérée**
 
-- Balise **Google Tag** (ID de mesure GA4 `G-...`) avec le déclencheur *Initialization - All Pages*.
+- Balise **Google Tag** avec l'ID de mesure `G-R34942WYMQ` (flux GA4 Beauté Sandbox [Épure Labs]) et le déclencheur *Initialization - All Pages*.
+- Vérification côté GA4 : ouvrir **Admin > DebugView** de la propriété qui contient le flux Beauté Sandbox [Épure Labs]. Les événements y apparaissent pendant une session Preview GTM.
 - Balise **GA4 Event** avec le nom d'événement `{{Event}}`, l'option « Envoyer les données d'e-commerce » cochée et la source « Data Layer ».
 - Déclencheur **Événement personnalisé** avec l'expression régulière `^(view_item_list|select_item|view_item|add_to_cart|remove_from_cart|view_cart|begin_checkout|add_shipping_info|add_payment_info|purchase)$`.
 - Pour `search` : une balise GA4 Event séparée, avec le paramètre `search_term` = variable de couche de données `search_term`. Désactiver aussi « Recherche sur site » dans la mesure améliorée (voir section 5).

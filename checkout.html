@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Validation de commande | Épure Lab</title>
+  <meta name="description" content="Finalisez votre commande (simulation).">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+
+  <!-- Initialisation du dataLayer AVANT le conteneur GTM -->
+  <script>window.dataLayer = window.dataLayer || [];</script>
+
+  <!-- Google Tag Manager (conteneur GTM-WWRR5PV4) -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-WWRR5PV4');</script>
+  <!-- End Google Tag Manager -->
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-checkout">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WWRR5PV4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div id="site-header"></div>
+
+  <main id="main" tabindex="-1">
+    <div class="container section section--tight" id="checkout-root">
+      <h1>Validation de commande</h1>
+      <p class="demo-notice" role="note"><strong>Site de démonstration, aucune commande réelle.</strong> Aucune donnée n'est envoyée nulle part.</p>
+
+      <div class="cart-layout">
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <p class="form-errors" id="form-errors" role="alert" hidden></p>
+
+          <fieldset class="form-section">
+            <legend>1. Coordonnées</legend>
+            <div class="form-grid">
+              <div class="field">
+                <label for="firstname">Prénom <span aria-hidden="true">*</span></label>
+                <input id="firstname" name="firstname" type="text" autocomplete="given-name" aria-describedby="err-firstname" aria-required="true">
+                <p class="field-error" id="err-firstname"></p>
+              </div>
+              <div class="field">
+                <label for="lastname">Nom <span aria-hidden="true">*</span></label>
+                <input id="lastname" name="lastname" type="text" autocomplete="family-name" aria-describedby="err-lastname" aria-required="true">
+                <p class="field-error" id="err-lastname"></p>
+              </div>
+              <div class="field">
+                <label for="email">Email <span aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" inputmode="email" aria-describedby="err-email" aria-required="true">
+                <p class="field-error" id="err-email"></p>
+              </div>
+              <div class="field">
+                <label for="phone">Téléphone <span aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78" aria-describedby="err-phone" aria-required="true">
+                <p class="field-error" id="err-phone"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>2. Adresse de livraison</legend>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="address">Adresse <span aria-hidden="true">*</span></label>
+                <input id="address" name="address" type="text" autocomplete="street-address" placeholder="12 rue des Lilas" aria-describedby="err-address" aria-required="true">
+                <p class="field-error" id="err-address"></p>
+              </div>
+              <div class="field">
+                <label for="zip">Code postal <span aria-hidden="true">*</span></label>
+                <input id="zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" maxlength="5" aria-describedby="err-zip" aria-required="true">
+                <p class="field-error" id="err-zip"></p>
+              </div>
+              <div class="field">
+                <label for="city">Ville <span aria-hidden="true">*</span></label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" aria-describedby="err-city" aria-required="true">
+                <p class="field-error" id="err-city"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>3. Mode de livraison</legend>
+            <div class="option-list">
+              <label class="option">
+                <input type="radio" name="shipping" value="standard" checked>
+                <span class="option-body"><span class="option-title">Standard</span><span class="muted small">3 à 5 jours ouvrés · offerte dès 50 €</span></span>
+                <span class="option-price" id="standard-price">4,90 €</span>
+              </label>
+              <label class="option">
+                <input type="radio" name="shipping" value="express">
+                <span class="option-body"><span class="option-title">Express</span><span class="muted small">Livraison en 24 h</span></span>
+                <span class="option-price">9,90 €</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>4. Mode de paiement</legend>
+            <div class="option-list">
+              <label class="option">
+                <input type="radio" name="payment" value="carte_factice" checked>
+                <span class="option-body"><span class="option-title">Carte bancaire (factice)</span><span class="muted small">Simulation, aucun débit</span></span>
+              </label>
+              <label class="option">
+                <input type="radio" name="payment" value="paiement_livraison">
+                <span class="option-body"><span class="option-title">Paiement à la livraison</span><span class="muted small">Réglez à réception du colis</span></span>
+              </label>
+              <label class="option">
+                <input type="radio" name="payment" value="bon_achat">
+                <span class="option-body"><span class="option-title">Bon d'achat de test</span><span class="muted small">Code TEST10 : -10% sur les articles</span></span>
+              </label>
+            </div>
+
+            <!--
+              BLOC CARTE FACTICE : champs purement décoratifs.
+              - aucun attribut name (jamais sérialisés), autocomplete="off"
+              - aucun required / pattern / minlength : ne bloquent jamais la validation
+              - jamais lus par le JS métier, jamais stockés, loggés ni poussés au dataLayer
+            -->
+            <div class="card-block" id="card-block">
+              <div class="card-block-head">
+                <p class="card-block-title">Carte de test</p>
+                <svg class="card-logo" viewBox="0 0 64 40" role="img" aria-label="Logo de carte générique">
+                  <rect width="64" height="40" rx="6" fill="#1B2A36"/>
+                  <rect x="8" y="12" width="12" height="9" rx="2" fill="#D9C27A"/>
+                  <circle cx="44" cy="26" r="7" fill="#3E7FA6" opacity=".9"/>
+                  <circle cx="52" cy="26" r="7" fill="#9FC3D9" opacity=".9"/>
+                </svg>
+              </div>
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="cc-holder">Titulaire de la carte</label>
+                  <input id="cc-holder" type="text" autocomplete="off" value="Test Sandbox">
+                </div>
+                <div class="field field--full">
+                  <label for="cc-number">Numéro de carte</label>
+                  <input id="cc-number" type="text" inputmode="numeric" autocomplete="off" maxlength="19" value="4242 4242 4242 4242">
+                </div>
+                <div class="field">
+                  <label for="cc-exp">Date d'expiration (MM/AA)</label>
+                  <input id="cc-exp" type="text" inputmode="numeric" autocomplete="off" maxlength="5" value="12/30">
+                </div>
+                <div class="field">
+                  <label for="cc-cvv">CVV</label>
+                  <input id="cc-cvv" type="text" inputmode="numeric" autocomplete="off" maxlength="4" value="123">
+                </div>
+              </div>
+              <p class="card-warning">Carte factice : n'entrez jamais de vraies coordonnées bancaires. Aucune donnée n'est lue, stockée ni transmise.</p>
+            </div>
+
+            <div class="coupon-block" id="coupon-block" hidden>
+              <label for="coupon-code">Code du bon d'achat</label>
+              <div class="coupon-row">
+                <input id="coupon-code" name="coupon" type="text" autocomplete="off" placeholder="TEST10" aria-describedby="coupon-msg">
+                <button type="button" class="btn btn--ghost" id="coupon-apply">Appliquer</button>
+              </div>
+              <p class="field-hint" id="coupon-msg" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="btn btn--large btn--block">Valider la commande</button>
+          <p class="muted small center">* Champs obligatoires. Simulation : aucun paiement n'est effectué.</p>
+        </form>
+
+        <aside class="summary" aria-labelledby="summary-title">
+          <h2 id="summary-title">Votre commande</h2>
+          <ul class="summary-lines" id="summary-lines"></ul>
+          <dl class="totals" id="summary-totals"></dl>
+          <a class="link-btn" href="panier.html">Modifier le panier</a>
+        </aside>
+      </div>
+
+      <div class="payment-overlay" id="payment-overlay" hidden>
+        <div class="payment-dialog" role="status" aria-live="assertive">
+          <span class="spinner" aria-hidden="true"></span>
+          <span class="payment-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p id="payment-overlay-text">Paiement en cours de traitement...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Modules (ordre important : données > utilitaires > tracking > panier > recherche > UI > page) -->
+  <script src="data/products.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/tracking.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/pages/checkout.js"></script>
+</body>
+</html>

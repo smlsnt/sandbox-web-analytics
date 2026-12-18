@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="Fond de Teint Seconde Peau">
+  <rect width="600" height="600" fill="#F6E8EC"/>
+  <circle cx="300" cy="280" r="190" fill="#FFFFFF" opacity=".55"/>
+  <ellipse cx="300" cy="404" rx="130" ry="10" fill="#B4677D" opacity=".12"/>
+  <rect x="272" y="140" width="56" height="50" rx="12" fill="#B4677D"/><rect x="240" y="188" width="120" height="212" rx="18" fill="#FFFFFF" stroke="#B4677D" stroke-width="4"/><rect x="258" y="250" width="84" height="86" rx="6" fill="#B4677D" opacity=".15"/>
+  <g font-family="-apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif">
+    <text x="300" y="70" text-anchor="middle" font-size="22" letter-spacing="4" fill="#B4677D">OMBRINE PARIS</text>
+    <text x="300" y="470" text-anchor="middle" font-size="30" font-weight="600" fill="#1B2A36">Fond de Teint Seconde</text><text x="300" y="508" text-anchor="middle" font-size="30" font-weight="600" fill="#1B2A36">Peau</text>
+  </g>
+</svg>
